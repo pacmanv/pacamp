@@ -1,0 +1,549 @@
+@import 'tailwindcss';
+@import '@fontsource/tiny5/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import './skins/classic.css';
+@import './skins/amber.css';
+@import './desktop/desktop.css';
+
+/*
+ * One native skin pixel. Winamp's windows are 275 × 116 of these, and Tailwind's
+ * spacing scale is set to the same unit, so `left-16 w-22` means exactly "16
+ * pixels in, 22 wide" on the original artwork, at any zoom.
+ */
+:root {
+  --px: 2px;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --px: calc(100vw / 275);
+  }
+}
+
+@theme {
+  --spacing: var(--px);
+}
+
+/* ---------------------------------------------------------------- structure */
+/* Shared by both skins: geometry and behavior, no colors except variables.   */
+
+.page {
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.layout {
+  width: calc(var(--px) * 275);
+  max-width: 100%;
+  padding-bottom: calc(var(--px) * 8);
+}
+
+@media (min-width: 1124px) {
+  .layout:has(.visualizer-window) {
+    width: min(100%, calc(var(--px) * 675));
+  }
+}
+
+/* When stacked, the visuals go above the player so opening them is visible. */
+@media (max-width: 1123px) {
+  .visualizer-window {
+    order: -1;
+  }
+}
+
+.page button:not(:disabled),
+.page select:not(:disabled),
+.page input[type='range']:not(:disabled) {
+  cursor: pointer;
+}
+
+.page :is(button, select, input, a):focus-visible {
+  outline: max(2px, var(--px)) solid var(--focus);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.top-strip {
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .top-strip {
+    padding-inline: 10px;
+  }
+}
+
+.notice {
+  color: var(--page-strong);
+}
+
+.now-playing {
+  margin-right: auto;
+  color: var(--page-strong);
+}
+
+.now-playing-hint {
+  color: var(--page-text);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.skin-label[data-on='true'] {
+  color: var(--page-strong);
+}
+
+.window {
+  background: var(--window-bg);
+  color: var(--window-text);
+  user-select: none;
+}
+
+.playlist-window {
+  max-height: calc(var(--px) * 340);
+}
+
+.title-text {
+  color: var(--title-text);
+  font: var(--title-font);
+  letter-spacing: var(--title-spacing);
+  text-transform: uppercase;
+}
+
+.close-button path {
+  fill: none;
+  stroke: var(--close);
+  stroke-width: 1.4;
+}
+
+.close-button:hover path {
+  stroke: var(--title-text);
+}
+
+/* ---- LED panels ---- */
+
+.lcd {
+  background: var(--lcd-bg);
+  box-shadow: var(--lcd-bevel);
+  color: var(--led);
+}
+
+.led-text {
+  display: block;
+  height: calc(var(--px) * 6);
+  max-width: none;
+  fill: currentColor;
+}
+
+.led-fallback {
+  font-size: calc(var(--px) * 7);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(var(--px) * var(--distance) * -1));
+  }
+}
+
+.time-display svg,
+.play-indicator {
+  fill: var(--led);
+}
+
+.time-display[data-status='paused'] {
+  animation: blink 1.6s steps(1) infinite;
+}
+
+.time-display[data-status='stopped'] {
+  opacity: 0.35;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.mini-analyzer canvas {
+  image-rendering: pixelated;
+}
+
+/* ---- buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--button-bg);
+  box-shadow: var(--button-bevel);
+  color: var(--button-text);
+  font: var(--button-font);
+  letter-spacing: var(--button-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Keeps Tailwind's `absolute` in charge where a button has a fixed spot. */
+.button.absolute {
+  display: flex;
+}
+
+.button:is(button):not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.button:is(button):not(:disabled):active {
+  box-shadow: var(--button-bevel-pressed);
+}
+
+.button:disabled {
+  color: var(--button-text-disabled);
+}
+
+.menu-button {
+  text-align: center;
+  line-height: 1.05;
+}
+
+.icon {
+  display: block;
+  fill: var(--icon);
+  stroke: var(--icon-edge);
+  stroke-width: var(--icon-edge-width);
+}
+
+.toggle {
+  gap: calc(var(--px) * 1.5);
+  justify-content: flex-start;
+  padding-left: calc(var(--px) * 2);
+}
+
+/* The small status light. */
+.toggle::before {
+  content: '';
+  flex: none;
+  width: calc(var(--px) * 3);
+  height: calc(var(--px) * 3);
+  border-radius: var(--lamp-radius);
+  background: var(--lamp-off);
+}
+
+.toggle:is([aria-pressed='true'], [data-on='true'])::before {
+  background: var(--lamp-on);
+  box-shadow: var(--lamp-glow);
+}
+
+.bolt-plate {
+  fill: var(--bolt-plate);
+  stroke: var(--bolt-edge);
+  stroke-width: 1.5;
+}
+
+.bolt-mark {
+  fill: var(--bolt);
+  stroke: var(--bolt-outline);
+  stroke-width: 0.6;
+}
+
+.bolt[aria-pressed='true'] .bolt-plate {
+  filter: brightness(1.35);
+}
+
+/* ---- sliders ---- */
+
+.slider {
+  --thumb-w: calc(var(--px) * 14);
+  --thumb-h: calc(var(--px) * 11);
+  /* Where the middle of the thumb is, so the fill never peeks past it. */
+  --fill-end: calc(var(--thumb-w) / 2 + (100% - var(--thumb-w)) * var(--fill));
+  appearance: none;
+  background: none;
+  margin: 0;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  background: var(--thumb-bg);
+  box-shadow: var(--thumb-bevel);
+  border-radius: var(--thumb-radius, 0);
+}
+
+.slider::-moz-range-thumb {
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border: 0;
+  background: var(--thumb-bg);
+  box-shadow: var(--thumb-bevel);
+  border-radius: var(--thumb-radius, 0);
+}
+
+.seek-slider {
+  --thumb-w: calc(var(--px) * 28);
+  --thumb-h: calc(var(--px) * 9);
+  --thumb-bg: var(--seek-thumb-bg);
+  --thumb-bevel: var(--seek-thumb-bevel);
+  background: var(--seek-track-bg);
+  box-shadow: var(--seek-track-bevel);
+}
+
+/* Winamp hides the handle until there is something to seek in. */
+.seek-slider:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+.seek-slider:disabled::-moz-range-thumb {
+  visibility: hidden;
+}
+
+.balance-art i {
+  position: absolute;
+  left: calc(50% - var(--px) * 7);
+  top: var(--px);
+  width: calc(var(--px) * 14);
+  height: calc(var(--px) * 11);
+  background: var(--thumb-bg);
+  box-shadow: var(--thumb-bevel);
+  border-radius: var(--thumb-radius, 0);
+}
+
+/* ---- labels ---- */
+
+.readout,
+.channels {
+  font: var(--label-font);
+  letter-spacing: var(--label-spacing, 0);
+}
+
+.channels {
+  color: var(--label-dim);
+}
+
+.channels [data-on='true'] {
+  color: var(--led-strong);
+  text-shadow: var(--led-glow);
+}
+
+.clutter-bar {
+  display: none;
+}
+
+/* ---- equalizer art ---- */
+
+.eq-graph path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--px) * 0.75);
+}
+
+.eq-grid {
+  stroke: var(--eq-grid);
+}
+
+.eq-zero {
+  stroke: var(--eq-zero);
+}
+
+.eq-curve {
+  stroke: var(--eq-curve);
+}
+
+.eq-scale {
+  color: var(--eq-scale);
+  font: var(--eq-label-font);
+}
+
+.eq-scale span {
+  line-height: calc(var(--px) * 10);
+  white-space: nowrap;
+}
+
+/* Three rows of dashes at +12, 0 and -12 dB, hidden behind the bands. */
+.eq-ticks {
+  --dash: linear-gradient(var(--eq-tick), var(--eq-tick));
+  background:
+    var(--dash) 0 0 / 100% var(--px) no-repeat,
+    var(--dash) 0 50% / 100% var(--px) no-repeat,
+    var(--dash) 0 100% / 100% var(--px) no-repeat;
+  mask: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(var(--px) * 5),
+    transparent 0 calc(var(--px) * 18)
+  );
+}
+
+.eq-ticks.w-26 {
+  mask: linear-gradient(
+    90deg,
+    #000 calc(var(--px) * 5),
+    transparent 0 calc(var(--px) * 21),
+    #000 0
+  );
+}
+
+.eq-band {
+  --center: calc(50% - var(--gain) * (50% - var(--px) * 6));
+}
+
+.eq-band::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--px) * 4);
+  background: var(--eq-track);
+  box-shadow: var(--eq-track-edge);
+  border-radius: var(--px);
+}
+
+.eq-thumb {
+  position: absolute;
+  top: var(--center);
+  left: calc(var(--px) * 1.5);
+  width: calc(var(--px) * 11);
+  height: calc(var(--px) * 11);
+  translate: 0 -50%;
+  background: var(--eq-thumb-bg);
+  box-shadow: var(--thumb-bevel);
+  border-radius: var(--thumb-radius, 0);
+}
+
+.eq-label {
+  position: absolute;
+  top: calc(var(--px) * 65);
+  left: 50%;
+  translate: -50%;
+  color: var(--eq-label);
+  font: var(--eq-label-font);
+  line-height: 1;
+}
+
+/* ---- playlist ---- */
+
+.playlist-scroll {
+  margin-right: calc(var(--px) * -5);
+  scrollbar-gutter: stable;
+}
+
+.playlist-scroll::-webkit-scrollbar {
+  width: calc(var(--px) * 10);
+  background: var(--window-edge);
+}
+
+.playlist-scroll::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+.playlist-scroll::-webkit-scrollbar-thumb {
+  min-height: calc(var(--px) * 18);
+  background: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: solid transparent;
+  border-width: 0 calc(var(--px) * 2);
+}
+
+.playlist-heading {
+  background: var(--lcd-bg);
+  color: var(--led-dim);
+  font-size: max(9px, calc(var(--px) * 7));
+  line-height: calc(var(--px) * 12);
+}
+
+.playlist-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: calc(var(--px) * 6);
+  padding-inline: calc(var(--px) * 3);
+  font-size: calc(var(--px) * 8.5);
+  line-height: calc(var(--px) * 11);
+  text-align: left;
+}
+
+.playlist-row:hover {
+  background: var(--row-hover);
+}
+
+.playlist-row[aria-current] {
+  background: var(--row-current-bg);
+  color: var(--row-current);
+}
+
+.playlist-row:focus-visible {
+  outline-offset: calc(var(--px) * -1);
+}
+
+.playlist-more {
+  color: var(--led-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.playlist-note {
+  padding: calc(var(--px) * 3);
+  color: var(--led-strong);
+  font-size: calc(var(--px) * 7.5);
+  user-select: text;
+}
+
+.mini-transport .icon {
+  fill: var(--mini-icon);
+  stroke: none;
+}
+
+.mini-transport button:hover .icon {
+  fill: var(--title-text);
+}
+
+/* ---- visualizer ---- */
+
+.visualizer-stage {
+  background: #000;
+}
+
+.visualizer-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preset-select {
+  appearance: none;
+  text-overflow: ellipsis;
+  font-size: max(12px, calc(var(--px) * 7));
+}
+
+.preset-select option {
+  background: var(--lcd-bg-solid);
+  color: var(--led);
+}
+
+@media (max-width: 560px) {
+  .visualizer-window > div:last-child {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: calc(var(--px) * 6);
+  }
+
+  .visualizer-window {
+    height: calc(var(--px) * 260);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .time-display[data-status='paused'] {
+    animation: none;
+  }
+}
+

@@ -1,0 +1,72 @@
+/*
+ * The borderless desktop window. The page shrinks to its PacAmp windows, since
+ * the host cuts away everything around them. `--px` is set by useDesktopWindow.
+ */
+[data-host='desktop'] {
+  overflow: hidden;
+  background: #000;
+}
+
+[data-host='desktop'] .page {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max-content;
+  min-height: 0;
+  background: none;
+}
+
+[data-host='desktop'] .layout {
+  width: max-content;
+  max-width: none;
+  padding: 0;
+}
+
+[data-host='desktop'] .window {
+  flex: none;
+  width: calc(var(--px) * 275);
+  border-radius: 0;
+}
+
+[data-host='desktop'] .playlist-window {
+  height: calc(var(--px) * 176);
+  min-height: 0;
+}
+
+[data-host='desktop'] .visualizer-window {
+  order: 1;
+  height: calc(var(--px) * 232);
+}
+
+/* The host moves the window when these are dragged. */
+[data-host='desktop'] .title-bar {
+  app-region: drag;
+}
+
+[data-host='desktop'] .title-bar button {
+  app-region: no-drag;
+}
+
+/* What is playing on Spotify, and messages, as one more panel. */
+[data-host='desktop'] .top-strip {
+  width: calc(var(--px) * 275);
+  min-height: 0;
+  padding: calc(var(--px) * 3) calc(var(--px) * 6);
+  background: var(--window-bg);
+  color: var(--window-text);
+  font-size: max(10px, calc(var(--px) * 7));
+}
+
+[data-host='desktop'] :is(.notice, .now-playing) {
+  color: var(--led);
+}
+
+[data-host='desktop'] .now-playing-hint {
+  color: inherit;
+  font-size: inherit;
+  opacity: 0.75;
+}
+
+/* Room for the menu, minimize and close buttons. */
+[data-host='desktop'] .main-window .title-bar {
+  padding-inline: calc(var(--px) * 14) calc(var(--px) * 24);
+}

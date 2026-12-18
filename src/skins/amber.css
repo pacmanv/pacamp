@@ -1,0 +1,214 @@
+/*
+ * Skin 2: the dark "HD" skin with amber LEDs. Same layout as the classic, but
+ * with soft gradients, rounded keys and segmented meters. Colors were sampled
+ * from the reference screenshot.
+ */
+[data-skin='amber'] {
+  --page-bg: linear-gradient(160deg, #fbfbfd, #eeeef3);
+  --page-text: #66666d;
+  --page-strong: #1d1d1f;
+  --focus: #ff9d2e;
+
+  --window-edge: #23272d;
+  --window-bg: linear-gradient(#363d45, #2b2f36 45%, #1f2328);
+  --window-text: #d9dce1;
+
+  --title-text: #ffd58c;
+  --title-font: 600 calc(var(--px) * 8) / 1 'Barlow Condensed', sans-serif;
+  --title-spacing: calc(var(--px) * 0.35);
+  --close: #b9bdc4;
+
+  --lcd-bg-solid: #0c0a06;
+  --lcd-bg: linear-gradient(#0c0a06, #110d08);
+  --lcd-bevel:
+    inset 0 var(--px) calc(var(--px) * 2) #000, 0 calc(var(--px) * 0.5) 0 rgb(255 255 255 / 0.08);
+  --led: #f7a83e;
+  --led-strong: #ffc46b;
+  --led-dim: #b57a2e;
+  --led-glow: 0 0 calc(var(--px) * 3) rgb(247 168 62 / 0.45);
+
+  --label-font: 700 calc(var(--px) * 6.5) / 1 Arial, Helvetica, sans-serif;
+  --label-dim: #6b7079;
+
+  --button-bg: linear-gradient(#454b53, #2c2f36 45%, #1e2127);
+  --button-text: #c9ccd2;
+  --button-text-disabled: #6b7079;
+  --button-font: 600 calc(var(--px) * 7.5) / 1 'Barlow Condensed', sans-serif;
+  --button-spacing: calc(var(--px) * 0.2);
+  --button-bevel:
+    0 0 0 calc(var(--px) * 0.5) #0d0f12, inset 0 calc(var(--px) * 0.5) 0 rgb(255 255 255 / 0.16),
+    0 var(--px) var(--px) rgb(0 0 0 / 0.45);
+  --button-bevel-pressed:
+    0 0 0 calc(var(--px) * 0.5) #0d0f12, inset 0 var(--px) calc(var(--px) * 2) rgb(0 0 0 / 0.7);
+  --icon: #ced2d8;
+  --icon-edge: none;
+  --icon-edge-width: 0;
+
+  --lamp-radius: 50%;
+  --lamp-off: #14161a;
+  --lamp-on: radial-gradient(#ffe9b8, #ffab30);
+  --lamp-glow: 0 0 calc(var(--px) * 2.5) #ff9d2e;
+
+  --bolt-plate: #2a2e35;
+  --bolt-edge: #c4c8ce;
+  --bolt: #f7a83e;
+  --bolt-outline: #1b1207;
+
+  --thumb-radius: calc(var(--px) * 1);
+  --thumb-bg:
+    linear-gradient(#9a9ea5, #9a9ea5) 50% 50% / calc(var(--px) * 3) calc(var(--px) * 5) no-repeat,
+    linear-gradient(#f1f3f6, #c3c7cd 50%, #8b8f96);
+  --thumb-bevel:
+    0 0 0 calc(var(--px) * 0.5) #0d0f12, inset 0 calc(var(--px) * 0.5) 0 #fff,
+    0 var(--px) calc(var(--px) * 1.5) rgb(0 0 0 / 0.6);
+  --seek-thumb-bg: var(--thumb-bg);
+  --seek-thumb-bevel: var(--thumb-bevel);
+  --seek-track-bg: linear-gradient(#17191d, #2a2e34);
+  --seek-track-bevel:
+    inset 0 0 0 calc(var(--px) * 0.5) #050607, 0 0 0 calc(var(--px) * 0.5) #7a8089;
+
+  --eq-grid: #59606a;
+  --eq-zero: #c9ccd2;
+  --eq-curve: #f3b25c;
+  --eq-scale: #e8a849;
+  --eq-tick: #a9adb4;
+  --eq-label: #d9dce1;
+  --eq-label-font: 700 calc(var(--px) * 6.5) / 1 Arial, Helvetica, sans-serif;
+  --eq-track: repeating-linear-gradient(
+    #3a2c14 0 calc(var(--px) * 2),
+    #0f0d09 0 calc(var(--px) * 3)
+  );
+  --eq-track-edge: 0 0 0 var(--px) #0f1114;
+  --eq-thumb-bg:
+    repeating-linear-gradient(#8b8f96 0 calc(var(--px) * 0.5), transparent 0 calc(var(--px) * 2)) 50%
+      55% / calc(var(--px) * 5) calc(var(--px) * 3) no-repeat,
+    linear-gradient(#f1f3f6, #c3c7cd 50%, #9a9ea5);
+
+  --row-hover: #1f180b;
+  --row-current-bg: #4a3512;
+  --row-current: #ffe0a6;
+  --scroll-track: #0b0d10;
+  --scroll-thumb: linear-gradient(90deg, #565d67, #343a42);
+  --mini-icon: #f3b25c;
+}
+
+/* One dark slab: the windows share edges, with round corners at the outside. */
+[data-skin='amber'] .window {
+  box-shadow:
+    inset 0 0 0 calc(var(--px) * 1.5) #0a0b0d,
+    0 calc(var(--px) * 6) calc(var(--px) * 14) calc(var(--px) * -4) rgb(20 20 30 / 0.35);
+}
+
+[data-skin='amber'] .main-window,
+[data-skin='amber'] .visualizer-window {
+  border-radius: calc(var(--px) * 3) calc(var(--px) * 3) 0 0;
+}
+
+[data-skin='amber'] .window:last-child {
+  border-bottom-left-radius: calc(var(--px) * 3);
+  border-bottom-right-radius: calc(var(--px) * 3);
+}
+
+[data-skin='amber'] .title-bar {
+  background: linear-gradient(#0b0c0e, #24282d 25%, #15181b);
+  border-radius: inherit;
+  border-bottom: calc(var(--px) * 0.5) solid #8a5a1c;
+}
+
+[data-skin='amber'] .title-text {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-top: calc(var(--px) * 2.5);
+  padding-inline: calc(var(--px) * 7);
+  background: #0a0907;
+  border-radius: calc(var(--px) * 1.5) calc(var(--px) * 1.5) 0 0;
+}
+
+[data-skin='amber'] .close-button svg {
+  background: linear-gradient(#3a3f46, #23272c);
+  border-radius: calc(var(--px) * 1);
+}
+
+[data-skin='amber'] .clutter-bar {
+  position: absolute;
+  top: calc(var(--px) * 4);
+  left: calc(var(--px) * 3);
+  display: block;
+  color: #8d929a;
+  font: 600 calc(var(--px) * 6) / calc(var(--px) * 6) 'Barlow Condensed', sans-serif;
+  letter-spacing: calc(var(--px) * -0.2);
+  text-orientation: upright;
+  writing-mode: vertical-rl;
+}
+
+[data-skin='amber'] .mini-analyzer {
+  background: radial-gradient(#4a3512 35%, transparent 40%) 0 0 / calc(var(--px) * 2)
+    calc(var(--px) * 2);
+}
+
+[data-skin='amber'] .button.toggle:is([aria-pressed='true'], [data-on='true']) {
+  color: var(--title-text);
+}
+
+[data-skin='amber'] .button {
+  border-radius: calc(var(--px) * 1.5);
+}
+
+[data-skin='amber'] .menu-button::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--px) * -2);
+  width: var(--px);
+  border-radius: var(--px);
+  background: #d9dce1;
+}
+
+/* Segmented meters: lit blocks up to the handle, dim ones after it. */
+[data-skin='amber'] :is(.volume-slider, .balance-art) {
+  --gaps: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--px) * 3),
+    #14110c 0 calc(var(--px) * 4)
+  );
+  background:
+    var(--gaps) 0 50% / 100% calc(var(--px) * 5) no-repeat,
+    linear-gradient(#ffc46b, #d97b1c) 0 50% / var(--fill-end, 0) calc(var(--px) * 5) no-repeat,
+    linear-gradient(#33270f, #33270f) 0 50% / 100% calc(var(--px) * 5) no-repeat;
+}
+
+/* Lit equalizer blocks between the 0 dB line and the handle. */
+[data-skin='amber'] .eq-lit {
+  --from: min(var(--center), 50%);
+  --to: max(var(--center), 50%);
+  position: absolute;
+  top: var(--from);
+  height: calc(var(--to) - var(--from));
+  left: calc(var(--px) * 4);
+  right: calc(var(--px) * 4);
+  background: repeating-linear-gradient(
+    #ffbe5c 0 calc(var(--px) * 2),
+    #1a1409 0 calc(var(--px) * 3)
+  );
+}
+
+[data-skin='amber'] .preset-select {
+  border-radius: calc(var(--px) * 1.5);
+}
+
+[data-skin='amber'] .skin-switch {
+  padding: var(--px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d97b1c, #f7a83e);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+[data-skin='amber'] .skin-switch i {
+  display: block;
+  width: calc(var(--px) * 8);
+  height: calc(var(--px) * 8);
+  margin-left: auto;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #d5d8dd);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
